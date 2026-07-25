@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EventLink Malaysia - Cari Live Event Berdekatan</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a class="brand" href="#home">Event<span>Link</span></a>
+    <button class="menu-toggle" type="button" aria-label="Buka menu">Menu</button>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#live">Live Events</a></li>
+      <li><a href="#sources">Sumber</a></li>
+      <li><a href="#organiser">Penganjur</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">Malaysia event discovery hub</p>
+        <h1>Cari live event di Malaysia mengikut lokasi, minat dan tarikh.</h1>
+        <p>
+          EventLink mengumpulkan carian acara daripada komuniti, penganjur tempatan,
+          dan portal tiket popular supaya pengguna boleh terus jumpa aktiviti sekitar.
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#live">Cari Acara</a>
+          <a class="btn secondary" href="#organiser">Hantar Acara</a>
+        </div>
+      </div>
+
+      <aside class="live-panel" aria-label="Ringkasan acara live">
+        <div class="panel-top">
+          <span class="pulse"></span>
+          <strong>Live Malaysia Feed</strong>
+        </div>
+        <div class="stat-grid">
+          <div>
+            <span id="totalEvents">0</span>
+            <small>acara live</small>
+          </div>
+          <div>
+            <span id="sourceCount">1</span>
+            <small>sumber aktif</small>
+          </div>
+        </div>
+        <ul class="quick-list">
+          <li>Data terus dari laman rasmi</li>
+          <li>Auto refresh bila halaman dibuka</li>
+          <li>Filter berjalan atas data sebenar</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section id="live" class="finder">
+      <div class="section-heading">
+        <p class="eyebrow">Cari sekarang</p>
+        <h2>Live Event Dalam Malaysia</h2>
+        <p id="feedStatus">Sedang menarik data live dari sumber rasmi Malaysia...</p>
+      </div>
+
+      <form class="search-bar" id="eventSearch">
+        <label>
+          <span>Kata kunci</span>
+          <input id="keyword" type="search" placeholder="Contoh: concert, food, expo" />
+        </label>
+        <label>
+          <span>Negeri / Wilayah</span>
+          <select id="city">
+            <option value="all">Semua Malaysia</option>
+            <option value="Johor">Johor</option>
+            <option value="Kedah">Kedah</option>
+            <option value="Kelantan">Kelantan</option>
+            <option value="Kuala Lumpur">Kuala Lumpur</option>
+            <option value="Labuan">Labuan</option>
+            <option value="Melaka">Melaka</option>
+            <option value="Negeri Sembilan">Negeri Sembilan</option>
+            <option value="Pahang">Pahang</option>
+            <option value="Penang">Penang</option>
+            <option value="Perak">Perak</option>
+            <option value="Perlis">Perlis</option>
+            <option value="Putrajaya">Putrajaya</option>
+            <option value="Sabah">Sabah</option>
+            <option value="Sarawak">Sarawak</option>
+            <option value="Selangor">Selangor</option>
+            <option value="Terengganu">Terengganu</option>
+            <option value="Malaysia">Malaysia</option>
+          </select>
+        </label>
+        <label>
+          <span>Kategori</span>
+          <select id="category">
+            <option value="all">Semua kategori</option>
+            <option value="Concert">Concert</option>
+            <option value="Campus">Campus / Open Day</option>
+            <option value="Education">Education Fair</option>
+            <option value="Entertainment">Entertainment</option>
+            <option value="Esports">Esports / Game</option>
+            <option value="Expo">Expo</option>
+            <option value="Sports">Sports</option>
+          </select>
+        </label>
+      </form>
+
+      <div class="results-meta">
+        <p><strong id="resultCount">0</strong> acara dijumpai</p>
+        <button class="ghost-btn" id="useLocation" type="button">Guna Lokasi Saya</button>
+      </div>
+
+      <div class="event-list" id="eventList"></div>
+    </section>
+
+    <section id="sources" class="sources">
+      <div class="section-heading">
+        <p class="eyebrow">Sumber live</p>
+        <h2>Pautan Terus Ke Portal Event Malaysia</h2>
+        <p>
+          Data kad utama kini ditarik secara langsung dari beberapa sumber Malaysia melalui
+          backend tempatan, termasuk concert, esports dan event kolej/universiti.
+        </p>
+      </div>
+
+      <div class="source-grid">
+        <a class="source-card" href="https://www.ticket2u.com.my/event/list" target="_blank" rel="noreferrer">
+          <strong>Ticket2U Malaysia</strong>
+          <span>Disenaraikan sebagai pautan sumber kerana akses automatik disekat Cloudflare.</span>
+        </a>
+        <a class="source-card" href="https://www.eventbrite.com/d/malaysia/events/" target="_blank" rel="noreferrer">
+          <strong>Eventbrite Malaysia</strong>
+          <span>Memerlukan akses/API rasmi untuk integrasi data automatik yang stabil.</span>
+        </a>
+        <a class="source-card" href="https://my.bookmyshow.com/en" target="_blank" rel="noreferrer">
+          <strong>BookMyShow MY</strong>
+          <span>Sumber tambahan untuk ticketing dan entertainment Malaysia.</span>
+        </a>
+        <a class="source-card" href="https://www.livenation.my/" target="_blank" rel="noreferrer">
+          <strong>Live Nation Malaysia</strong>
+          <span>Sumber aktif untuk kad live dalam website ini.</span>
+        </a>
+        <a class="source-card" href="https://gankerguild.com/" target="_blank" rel="noreferrer">
+          <strong>Ganker Guild</strong>
+          <span>Sumber aktif untuk tournament esports dan game Malaysia.</span>
+        </a>
+        <a class="source-card" href="https://studymalaysia.com/events/" target="_blank" rel="noreferrer">
+          <strong>StudyMalaysia</strong>
+          <span>Sumber aktif untuk open day, education fair dan event kolej.</span>
+        </a>
+        <a class="source-card" href="https://www.nottingham.edu.my/Study/Events/index.aspx" target="_blank" rel="noreferrer">
+          <strong>Nottingham Malaysia</strong>
+          <span>Sumber aktif untuk campus open day melalui RSS rasmi.</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="organiser" class="organiser">
+      <div>
+        <p class="eyebrow">Untuk penganjur</p>
+        <h2>Tambah acara komuniti sendiri</h2>
+        <p>
+          Borang ini boleh disambung ke database supaya penganjur tempatan juga boleh
+          tambah event sebenar selain data daripada portal tiket.
+        </p>
+      </div>
+
+      <form class="submit-card">
+        <label>
+          <span>Nama acara</span>
+          <input type="text" placeholder="Contoh: Karnival Komuniti Melaka" />
+        </label>
+        <label>
+          <span>Lokasi</span>
+          <input type="text" placeholder="Contoh: MITC Melaka" />
+        </label>
+        <label>
+          <span>Tarikh</span>
+          <input type="date" />
+        </label>
+        <button type="button">Simpan Draft</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>Copyright 2026 EventLink. Platform acara dan komuniti setempat Malaysia.</p>
+  </footer>
+
+  <script>
+    let events = [];
+
+    const eventList = document.getElementById("eventList");
+    const keyword = document.getElementById("keyword");
+    const city = document.getElementById("city");
+    const category = document.getElementById("category");
+    const resultCount = document.getElementById("resultCount");
+    const totalEvents = document.getElementById("totalEvents");
+    const sourceCount = document.getElementById("sourceCount");
+    const feedStatus = document.getElementById("feedStatus");
+    const useLocation = document.getElementById("useLocation");
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    function renderEvents() {
+      const text = keyword.value.trim().toLowerCase();
+      const selectedCity = city.value;
+      const selectedCategory = category.value;
+
+      const filtered = events.filter((event) => {
+        const searchable = `${event.title} ${event.city} ${event.venue} ${event.category}`.toLowerCase();
+        const matchesText = !text || searchable.includes(text);
+        const matchesCity = selectedCity === "all" || event.city === selectedCity;
+        const matchesCategory = selectedCategory === "all" || event.category === selectedCategory;
+        return matchesText && matchesCity && matchesCategory;
+      });
+
+      resultCount.textContent = filtered.length;
+      eventList.innerHTML = filtered.map((event) => `
+        <article class="event-card">
+          ${event.image ? `<img class="event-image" src="${event.image}" alt="">` : ""}
+          <div class="tag-row">
+            <span>${event.category}</span>
+            <span>${event.price}</span>
+          </div>
+          <h3>${event.title}</h3>
+          <p>${event.venue}, ${event.city}</p>
+          <div class="event-details">
+            <strong>${event.date}</strong>
+            <small>Sumber: ${event.source}</small>
+          </div>
+          <a class="btn compact" href="${event.url}" target="_blank" rel="noreferrer">Buka Sumber Live</a>
+        </article>
+      `).join("") || `
+        <div class="empty-state">
+          <h3>Tiada acara dijumpai</h3>
+          <p>Cuba tukar bandar, kategori atau kata kunci carian.</p>
+        </div>
+      `;
+    }
+
+    async function loadLiveEvents() {
+      eventList.innerHTML = `
+        <div class="empty-state">
+          <h3>Sedang memuatkan event live...</h3>
+          <p>Sila tunggu sebentar sementara data rasmi ditarik dari server.</p>
+        </div>
+      `;
+
+      try {
+        const response = await fetch("/api/events");
+        const data = await response.json();
+        const liveEvents = data.events || data.cachedEvents || [];
+
+        if (!response.ok && !liveEvents.length) {
+          throw new Error(data.details || data.error || "Live feed gagal dimuatkan.");
+        }
+
+        events = liveEvents;
+        totalEvents.textContent = events.length;
+        sourceCount.textContent = data.sourceCount || new Set(events.map((event) => event.source)).size;
+        feedStatus.textContent = `Live feed: ${data.source || "sumber rasmi"} dikemas kini ${new Date(data.updatedAt || Date.now()).toLocaleString("ms-MY")}.`;
+        renderEvents();
+      } catch (error) {
+        totalEvents.textContent = "0";
+        sourceCount.textContent = "0";
+        resultCount.textContent = "0";
+        feedStatus.textContent = "Live feed tidak dapat dimuatkan. Pastikan server.js sedang berjalan.";
+        eventList.innerHTML = `
+          <div class="empty-state">
+            <h3>Gagal memuatkan data live</h3>
+            <p>${error.message}</p>
+          </div>
+        `;
+      }
+    }
+
+    [keyword, city, category].forEach((input) => input.addEventListener("input", renderEvents));
+
+    useLocation.addEventListener("click", () => {
+      city.value = "Kuala Lumpur";
+      renderEvents();
+      useLocation.textContent = "Lokasi demo: Kuala Lumpur";
+    });
+
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+    });
+
+    loadLiveEvents();
+  </script>
+</body>
+</html>
